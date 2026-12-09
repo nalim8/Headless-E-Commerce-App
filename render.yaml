@@ -1,0 +1,42 @@
+# Render Blueprint: backend web service + PostgreSQL (both on the free plan).
+# Deploy via Render Dashboard → New → Blueprint → this repository.
+# See DEPLOYMENT.md for the full walkthrough.
+#
+# Free plan limits (as of 12/2026): the service sleeps after 15 min without
+# traffic (first request then takes ~1 min); the free database expires
+# 30 days after creation and is deleted after a 14-day grace period.
+
+services:
+  - type: web
+    name: snowshop-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: bash bin/render-start.sh
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: snowshop-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      # The Vercel URL of the storefront, e.g. https://snowshop.vercel.app
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      # Optional, allows Vercel preview deployments, e.g. ^https://snowshop-[a-z0-9-]+\.vercel\.app$
+      - key: CORS_ALLOWED_ORIGIN_REGEX
+        sync: false
+      # Admin account created on first start (password: choose a strong one)
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+
+databases:
+  - name: snowshop-db
+    plan: free
+    databaseName: snowshop
+    user: snowshop

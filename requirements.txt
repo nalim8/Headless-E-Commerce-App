@@ -1,0 +1,8 @@
+Django>=5.2,<6.2
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic[email]>=2.7
+psycopg[binary]>=3.2
+python-dotenv>=1.0
+whitenoise>=6.7
+dj-database-url>=2.2
