@@ -2,10 +2,10 @@
 
 Ziel: Der Shop läuft im Netz und kann per Link ausprobiert werden.
 
-| Teil | Hoster | Adresse danach (Beispiel) |
+| Teil | Hoster | Adresse |
 |---|---|---|
-| Backend (FastAPI + Django-Admin) und PostgreSQL | [Render](https://render.com), Gratis-Tarif | `https://snowshop-api.onrender.com` |
-| Frontend (Next.js) | [Vercel](https://vercel.com), Hobby-Tarif | `https://snowshop.vercel.app` |
+| Backend (FastAPI + Django-Admin) und PostgreSQL | [Render](https://render.com), Gratis-Tarif | https://headless-e-commerce-app.onrender.com (API-Doku: [/docs](https://headless-e-commerce-app.onrender.com/docs)) |
+| Frontend (Next.js) | [Vercel](https://vercel.com), Hobby-Tarif | https://headless-e-commerce-app.vercel.app/ |
 
 Beide bauen direkt aus dem GitHub-Repository und deployen bei jedem `git push` auf `main` automatisch neu.
 
@@ -33,9 +33,9 @@ Die Datei [`render.yaml`](render.yaml) beschreibt Web-Service und Datenbank, Ren
    `DJANGO_SECRET_KEY` erzeugt Render selbst, `DATABASE_URL` verbindet es mit der Datenbank.
 3. **Apply** und warten, bis der Deploy grün ist (der erste dauert einige Minuten).
 4. Prüfen, mit deiner Service-Adresse:
-   - `https://<dein-service>.onrender.com/api/v1/health` → `{"status":"ok"}`
-   - `https://<dein-service>.onrender.com/admin/` → Login mit den Daten von oben
-   - `https://<dein-service>.onrender.com/docs` → API-Dokumentation
+   - `https://headless-e-commerce-app.onrender.com/api/v1/health` → `{"status":"ok"}`
+   - `https://headless-e-commerce-app.onrender.com/admin/` → Login mit den Daten von oben
+   - `https://headless-e-commerce-app.onrender.com/docs` → API-Dokumentation
 
 Beim Start laufen automatisch: Datenbank-Migrationen, Anlegen des Admin-Kontos (falls noch nicht vorhanden) und die Demo-Daten (nur bei leerer Datenbank). Siehe [`bin/render-start.sh`](bin/render-start.sh).
 
@@ -47,9 +47,9 @@ Beim Start laufen automatisch: Datenbank-Migrationen, Anlegen des Admin-Kontos (
 
    | Variable | Wert |
    |---|---|
-   | `NEXT_PUBLIC_API_URL` | `https://<dein-service>.onrender.com/api/v1` |
+   | `NEXT_PUBLIC_API_URL` | `https://headless-e-commerce-app.onrender.com/api/v1` |
 
-4. **Deploy**. Danach zeigt Vercel die Adresse des Shops, z. B. `https://snowshop.vercel.app`.
+4. **Deploy**. Danach zeigt Vercel die Adresse des Shops, hier `https://headless-e-commerce-app.vercel.app`.
 
 `NEXT_PUBLIC_*`-Werte werden beim Build eingebaut: Wer sie später ändert, muss neu deployen (Vercel → Deployments → Redeploy).
 
@@ -57,8 +57,8 @@ Beim Start laufen automatisch: Datenbank-Migrationen, Anlegen des Admin-Kontos (
 
 Der Browser darf Warenkorb und Checkout nur aufrufen, wenn das Backend die Adresse des Frontends kennt.
 
-1. Render → `snowshop-api` → **Environment** → `CORS_ALLOWED_ORIGINS` auf die Vercel-Adresse setzen, **ohne Schrägstrich am Ende**: `https://snowshop.vercel.app`
-2. Optional, damit auch Vercels Vorschau-Deployments (eigene Adresse pro Branch/Pull-Request) funktionieren: `CORS_ALLOWED_ORIGIN_REGEX` auf z. B. `^https://snowshop-[a-z0-9-]+\.vercel\.app$` (an den eigenen Projektnamen anpassen).
+1. Render → Web Service → **Environment** → `CORS_ALLOWED_ORIGINS` auf die Vercel-Adresse setzen, **ohne Schrägstrich am Ende**: `https://headless-e-commerce-app.vercel.app`
+2. Optional, damit auch Vercels Vorschau-Deployments (eigene Adresse pro Branch/Pull-Request) funktionieren: `CORS_ALLOWED_ORIGIN_REGEX` auf z. B. `^https://headless-e-commerce-[a-z0-9-]+\.vercel\.app$`.
 3. Speichern und den Service neu deployen lassen.
 
 ## 4. Ausprobieren

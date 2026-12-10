@@ -5,6 +5,17 @@ Headless-Shop für Snowboards in zwei Teilen:
 - **Backend** (Python): **Django** ist für Datenmodell, Migrationen und das Admin-Backoffice zuständig, **FastAPI** stellt die Storefront-API bereit. Beide laufen in **einem** ASGI-Prozess und nutzen dieselben Django-Models. Als Datenbank dient **PostgreSQL** (per Docker Compose).
 - **Frontend** ([frontend/](frontend/), Next.js): der Shop für Kunden, also Startseite, Produktliste mit Filtern, Produktseiten, Größenrechner, Warenkorb und Checkout. Er spricht ausschließlich mit der API.
 
+## Live-Demo
+
+| | Adresse |
+|---|---|
+| Shop (Next.js auf Vercel) | https://headless-e-commerce-app.vercel.app/ |
+| API-Dokumentation (FastAPI auf Render) | https://headless-e-commerce-app.onrender.com/docs |
+
+Testumgebung im Gratis-Tarif: Bestellungen sind nur Testbestellungen. Nach 15 Minuten ohne Besucher schläft das Backend ein, der erste Aufruf danach dauert bis zu einer Minute. Wie die Umgebung eingerichtet ist, steht in [DEPLOYMENT.md](DEPLOYMENT.md).
+
+Lokal:
+
 ```
 http://localhost:3000        → Next.js   (Shop für Kunden)
 http://localhost:8000/api/v1 → FastAPI   (JSON-API, Doku unter /docs)
